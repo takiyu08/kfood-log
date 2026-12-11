@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<title>2027 NPEW 한국관 참가 신청 · Hyfive Marketing</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<style>
+:root{--g:#2f7a3e;--g2:#3f9a4f;--gl:#e8f3ea;--ink:#1d2a20;--mut:#6b776e;--line:#dfe6e0;--red:#c0392b;--amber:#9a6412}
+*{box-sizing:border-box}
+body{margin:0;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:linear-gradient(160deg,#eef7ef 0%,#fbfdfb 45%,#f2f8f2 100%);min-height:100vh;font-size:15px;line-height:1.5}
+header{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;max-width:1080px;margin:0 auto;padding:16px 20px}
+.logo{width:32px;height:32px;border-radius:9px;background:var(--g);color:#fff;display:grid;place-items:center}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 120px;display:grid;grid-template-columns:1fr 300px;gap:22px;align-items:start}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.side{display:none}}
+.hero{grid-column:1/-1;padding:18px 0 6px}
+.pill{display:inline-block;background:var(--gl);color:var(--g);border:1px solid #cfe5d3;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+h1{font-size:30px;margin:12px 0 6px;letter-spacing:-.6px}
+.mut{color:var(--mut)} .small{font-size:13px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 2px 12px rgba(30,70,40,.05);margin-bottom:18px;scroll-margin-top:16px}
+.card h2{display:flex;align-items:center;gap:10px;font-size:19px;margin:0 0 4px}
+.num{width:28px;height:28px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:14px;flex:0 0 auto}
+.opt{font-size:12px;font-weight:700;color:var(--mut);background:#f1f4f1;border-radius:999px;padding:2px 9px}
+.desc{color:var(--mut);font-size:14px;margin:0 0 14px 38px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:25px}.desc{margin-left:0}}
+.full{grid-column:1/-1}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+label .req{color:var(--red);margin-left:2px}
+input,select,textarea{width:100%;padding:12px 13px;border:1px solid #cfd8d1;border-radius:11px;font:inherit;background:#fff;color:inherit}
+input:focus,textarea:focus,select:focus{outline:3px solid #cfe8d4;border-color:var(--g2)}
+input.bad{border-color:var(--red);background:#fff8f7}
+textarea{min-height:90px;resize:vertical}
+.hint{font-size:12.5px;color:var(--mut);margin-top:5px}
+.toggle{display:flex;gap:10px;align-items:flex-start;background:#f6faf6;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:16px;cursor:pointer;font-weight:600}
+.toggle input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--g);flex:0 0 auto}
+.sub{border-left:3px solid var(--gl);padding-left:14px;margin-top:4px}
+.items{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:12px}
+.items .ttl{background:#f3f8f3;padding:10px 14px;font-weight:800;font-size:14px;display:flex;justify-content:space-between}
+.item{display:flex;align-items:center;gap:12px;padding:11px 14px;border-top:1px solid #edf1ed}
+.item .n{flex:1;min-width:0}
+.item .n b{display:block;font-size:14.5px}
+.item .n span{font-size:12.5px;color:var(--mut)}
+.item.on{background:#f7fbf7}
+.step{display:flex;align-items:center;border:1px solid #cfd8d1;border-radius:10px;overflow:hidden;flex:0 0 auto}
+.step button{width:36px;height:36px;border:0;background:#fff;font-size:18px;cursor:pointer;color:var(--g)}
+.step button:hover{background:var(--gl)}
+.step input{width:42px;border:0;border-left:1px solid #e3e9e4;border-right:1px solid #e3e9e4;border-radius:0;text-align:center;padding:6px 0;font-weight:700}
+.dev{display:grid;grid-template-columns:1.6fr .8fr 1fr auto;gap:8px;margin-top:8px;align-items:center}
+@media(max-width:640px){.dev{grid-template-columns:1fr 1fr}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:11px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}
+.btn.pri{background:linear-gradient(90deg,var(--g),var(--g2));color:#fff;border:0}
+.btn.big{width:100%;padding:15px;font-size:16.5px}
+.btn.x{padding:8px 10px;color:var(--mut)}
+.btn:disabled{opacity:.55;cursor:default}
+.notice{background:#fff8ec;border:1px solid #f1dfbf;border-radius:12px;padding:12px 14px;font-size:13.5px;color:#5b4a2c;margin-top:12px}
+.notice b{color:var(--amber)}
+.notice ul{margin:6px 0 0;padding-left:18px}
+.side{position:sticky;top:16px}
+.side .card{padding:20px}
+.nav a{display:flex;align-items:center;gap:8px;padding:7px 4px;color:var(--ink);text-decoration:none;font-size:14px;border-radius:8px}
+.nav a i{width:18px;height:18px;border-radius:50%;border:2px solid #cfd8d1;flex:0 0 auto}
+.nav a.done i{background:var(--g);border-color:var(--g)}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin-top:10px}
+.lines{font-size:13px;color:var(--mut);max-height:180px;overflow:auto}
+.lines div{display:flex;justify-content:space-between;gap:8px;padding:2px 0}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:10px 16px;display:none;align-items:center;gap:12px;z-index:20;backdrop-filter:blur(6px)}
+@media(max-width:900px){.bar{display:flex}}
+.bar .t{flex:1;font-weight:800}
+.err{background:#fdecea;color:var(--red);border-radius:11px;padding:11px 13px;margin-top:12px;font-size:14px;display:none}
+.done-card{max-width:620px;margin:40px auto;text-align:center}
+.done-card .ok{width:64px;height:64px;border-radius:50%;background:var(--gl);color:var(--g);display:grid;place-items:center;font-size:32px;margin:0 auto 10px}
+.spin{position:fixed;inset:0;background:rgba(255,255,255,.7);display:none;place-items:center;z-index:50;font-weight:700;color:var(--g)}
+.spin.on{display:grid}
+</style>
+</head>
+<body>
+<header><div class="logo">🌱</div>Hyfive Marketing</header>
+<div id="root">
+<div class="wrap">
+  <div class="hero">
+    <span class="pill" id="evPill">2027 애너하임 자연식품 박람회 (NPEW) 한국관</span>
+    <h1>참가 업체 신청서</h1>
+    <div class="mut">약 5분이면 작성할 수 있어요. <span style="color:var(--red)">*</span> 표시만 필수이고, 나머지는 아는 만큼만 적어 주세요.</div>
+  </div>
+
+  <main id="form">
+    <section class="card" id="s1">
+      <h2><span class="num">1</span>회사 정보</h2>
+      <p class="desc">부스 간판과 안내 자료에 쓰이는 정보입니다.</p>
+      <div class="grid">
+        <div><label>회사명 (국문)<span class="req">*</span></label><input id="company" placeholder="예) 주식회사 하이파이브푸드"></div>
+        <div><label>영문 회사명 (부스 간판용)<span class="req">*</span></label><input id="companyEn" placeholder="예) HYFIVE FOOD" style="text-transform:uppercase"><div class="hint">간판에 이 표기 그대로 인쇄됩니다. 철자를 꼭 확인해 주세요.</div></div>
+        <div class="full"><label>전시 품목<span class="req">*</span></label><input id="products" placeholder="예) 비건 고추장 소스, 쌀과자, 유자차"></div>
+        <div><label>홈페이지</label><input id="homepage" placeholder="www.example.com"></div>
+        <div><label>대표 전화</label><input id="phone" placeholder="02-000-0000"></div>
+        <div class="full"><label>회사 주소</label><input id="address" placeholder="도로명 주소"></div>
+      </div>
+    </section>
+
+    <section class="card" id="s2">
+      <h2><span class="num">2</span>담당자 · 출장자</h2>
+      <p class="desc">접수 확인 메일과 행사 안내가 담당자 이메일로 갑니다.</p>
+      <div class="grid">
+        <div><label>담당자 성명<span class="req">*</span></label><input id="name" placeholder="홍길동"></div>
+        <div><label>부서 / 직함</label><input id="dept" placeholder="해외영업팀 / 과장"></div>
+        <div><label>이메일<span class="req">*</span></label><input id="email" type="email" placeholder="name@company.com"></div>
+        <div><label>휴대폰<span class="req">*</span></label><input id="mobile" placeholder="010-0000-0000"></div>
+        <div><label>카카오톡 ID</label><input id="kakao" placeholder="선택"></div>
+        <div><label>미국 현지 연락처</label><input id="usPhone" placeholder="현장에서 연락 가능한 번호 (예: 로밍 번호)"></div>
+      </div>
+      <label class="toggle"><input type="checkbox" id="travelSame" checked onchange="$('travelBox').style.display=this.checked?'none':'block';refresh()">위 담당자가 직접 현장에 출장합니다</label>
+      <div id="travelBox" class="sub" style="display:none">
+        <div class="grid">
+          <div><label>출장자 성명<span class="req">*</span></label><input id="tName"></div>
+          <div><label>출장자 이메일</label><input id="tEmail" type="email"></div>
+          <div><label>출장자 카카오톡 ID</label><input id="tKakao"></div>
+        </div>
+        <div class="hint">출장자가 따로 있으면 ‘미국 현지 연락처’에는 출장자 번호를 적어 주세요.</div>
+      </div>
+    </section>
+
+    <section class="card" id="s3">
+      <h2><span class="num">3</span>추가 전력 · 비품 <span class="opt">선택</span></h2>
+      <p class="desc">필요한 항목의 수량만 올려 주세요. 행사 3일 기준 금액이며, 합계는 오른쪽(휴대폰은 아래)에 바로 계산됩니다.</p>
+      <div class="notice"><b>휴대폰·노트북 외 전자제품은 전력 신청이 필수입니다.</b> 사전 신청 없이 반입하면 추가 비용이 청구됩니다. 에어프라이어, 전자오븐 등 순간 전력이 큰 제품은 사용할 수 없고, 220V는 별도 문의해 주세요.</div>
+      <div class="items" id="powerList"><div class="ttl"><span>⚡ 전력 (110V/120V, 3일)</span><span class="mut small">사용할 기기 기준</span></div></div>
+      <div class="items" id="rentalList"><div class="ttl"><span>🧊 현지 비품 대여</span><span class="mut small">3일</span></div></div>
+      <label style="margin-top:20px">가져올 전자제품 <span class="mut small" style="font-weight:500">(전력 신청 시 함께 적어 주세요)</span></label>
+      <div id="devices"></div>
+      <button class="btn" style="margin-top:8px" onclick="addDevice()">+ 제품 추가</button>
+      <label>그 밖에 필요한 비품</label><textarea id="otherItems" placeholder="목록에 없는 비품은 제품명과 수량을 적어 주세요. 별도로 견적을 안내해 드립니다."></textarea>
+    </section>
+
+    <section class="card" id="s4">
+      <h2><span class="num">4</span>로고 파일 · 확인</h2>
+      <p class="desc">인포데스크와 부스 그래픽에 쓰일 로고는 이메일로 받습니다.</p>
+      <div class="notice">로고·그래픽 파일을 <b>jennifer@hyfive.world</b>로 보내 주세요.
+        <ul><li>파일 형식: <b>ai, psd, eps만 가능</b> (jpg, png 불가)</li><li>실제 인쇄 크기에 맞는 고화질 파일</li><li>받으면 확인 메일을 드리고, 못 받으면 다시 연락드립니다.</li></ul></div>
+      <label class="toggle"><input type="checkbox" id="logoOk" onchange="refresh()">로고 파일 안내를 확인했습니다 (보냈거나 보낼 예정)</label>
+      <label>요청사항</label><textarea id="note" placeholder="부스 배치, 시식 계획 등 운영사무국에 전할 내용이 있으면 적어 주세요."></textarea>
+      <label class="toggle"><input type="checkbox" id="agree" onchange="refresh()"><span>추가 전력·비품은 <b>입금이 완료되어야 신청이 확정</b>되며, <b>입금 후에는 취소·환불이 불가</b>함을 확인했습니다. 입금 계좌는 접수 확인 메일로 안내됩니다.<span class="req" style="color:var(--red)">*</span></span></label>
+      <div class="err" id="err"></div>
+      <button class="btn pri big" style="margin-top:18px" id="submitBtn" onclick="submitForm()">신청서 제출</button>
+      <div class="hint" style="text-align:center;margin-top:8px">제출 후에도 같은 회사명과 이메일로 다시 제출하면 최신 내용으로 수정됩니다.</div>
+    </section>
+  </main>
+
+  <aside class="side">
+    <div class="card">
+      <div class="nav">
+        <a href="#s1" id="n1"><i></i>회사 정보</a>
+        <a href="#s2" id="n2"><i></i>담당자 · 출장자</a>
+        <a href="#s3" id="n3"><i></i>추가 전력 · 비품</a>
+        <a href="#s4" id="n4"><i></i>로고 · 확인</a>
+      </div>
+    </div>
+    <div class="card">
+      <b>추가 전력·비품 합계</b>
+      <div class="lines" id="lines"><div class="mut">선택한 항목이 없습니다.</div></div>
+      <div class="tot"><span>합계</span><span id="total">$0</span></div>
+      <div class="hint">입금 계좌는 제출 후 확인 메일로 보내 드립니다.</div>
+    </div>
+  </aside>
+</div>
+<div class="bar"><div class="t">합계 <span id="total2">$0</span></div><button class="btn pri" onclick="submitForm()">제출</button></div>
+</div>
+<div class="spin" id="spin">제출하는 중...</div>
+
+<script>
+var API_URL = 'https://script.google.com/macros/s/AKfycbzsfRcFZZ6mr62IGqs9wmxtszojo1tzmcP9YVejTOgDn67nSY8clVApAnySZUAJE4Mp/exec';
+var CFG = {
+  power: [{ k: 'p_water', n: '정수기용 전력', spec: '15A', p: 650 }, { k: 'p_grill', n: '전기그릴용 전력', spec: '20A', p: 750 }, { k: 'p_induction', n: '인덕션용 전력', spec: '20A', p: 750 }, { k: 'p_kettle', n: '커피포트·전자레인지용 전력', spec: '20A', p: 750 }, { k: 'p_fridge', n: '냉장고·냉동고용 전력', spec: '20A', p: 750 }],
+  rental: [{ k: 'r_water', n: '정수기', p: 450 }, { k: 'r_fridge', n: '소형 냉장고·냉동고', p: 1500 }, { k: 'r_bottle', n: '정수기용 물', p: 65, unit: '개' }, { k: 'r_micro', n: '전자레인지', p: 350 }, { k: 'r_induction', n: '인덕션 (1구)', p: 250 }, { k: 'r_stool', n: '바 스툴 의자', p: 100 }, { k: 'r_table', n: '접이식 테이블 (6ft)', p: 250 }, { k: 'r_kettle', n: '전기 포트', p: 250 }]
+};
+var DRAFT_KEY = 'npew2027_draft';
+function $(id) { return document.getElementById(id); }
+function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function money(n) { return '$' + Number(n || 0).toLocaleString('en-US'); }
+function call(fn) {
+  var args = Array.prototype.slice.call(arguments, 1);
+  return fetch(API_URL, { method: 'POST', credentials: 'omit', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args }) })
+    .then(function (r) { if (!r.ok) throw new Error('서버 오류 (' + r.status + ')'); return r.json(); }, function () { throw new Error('서버에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.'); })
+    .then(function (j) { if (!j.ok) throw new Error(j.error || '오류가 발생했습니다.'); return j.result; });
+}
+
+function itemRow(x, kind) {
+  return '<div class="item" id="row_' + x.k + '"><div class="n"><b>' + esc(x.n) + (x.spec ? ' · ' + esc(x.spec) : '') + '</b><span>' + money(x.p) + (x.unit ? ' / 1' + esc(x.unit) : '') + '</span></div>' +
+    '<div class="step"><button type="button" onclick="bump(\'' + x.k + '\',-1)">−</button><input id="' + x.k + '" inputmode="numeric" value="0" oninput="refresh()"><button type="button" onclick="bump(\'' + x.k + '\',1)">+</button></div></div>';
+}
+function bump(k, d) { var el = $(k); el.value = Math.max(0, Math.min(99, (parseInt(el.value, 10) || 0) + d)); refresh(); }
+var devCount = 0;
+function addDevice(v) {
+  if (devCount >= 5) return;
+  v = v || {};
+  var i = devCount++;
+  var div = document.createElement('div'); div.className = 'dev'; div.id = 'dev' + i;
+  div.innerHTML = '<input placeholder="제품명 (예: 커피포트)" data-f="name" value="' + esc(v.name) + '"><select data-f="volt"><option' + (v.volt === '110V' || !v.volt ? ' selected' : '') + '>110V</option><option' + (v.volt === '220V' ? ' selected' : '') + '>220V</option></select>' +
+    '<input placeholder="소비전력 (예: 1500W)" data-f="watt" value="' + esc(v.watt) + '"><button class="btn x" title="삭제" onclick="this.parentNode.remove();refresh()">✕</button>';
+  div.addEventListener('input', refresh);
+  $('devices').appendChild(div);
+}
+function collect() {
+  var d = {};
+  ['company', 'companyEn', 'products', 'homepage', 'phone', 'address', 'name', 'dept', 'email', 'mobile', 'kakao', 'usPhone', 'tName', 'tEmail', 'tKakao', 'otherItems', 'note'].forEach(function (k) { d[k] = $(k).value.trim(); });
+  d.companyEn = d.companyEn.toUpperCase();
+  ['travelSame', 'logoOk', 'agree'].forEach(function (k) { d[k] = $(k).checked; });
+  CFG.power.concat(CFG.rental).forEach(function (x) { d[x.k] = Math.max(0, Math.min(99, parseInt($(x.k).value, 10) || 0)); });
+  d.devices = Array.prototype.map.call(document.querySelectorAll('#devices .dev'), function (r) {
+    var o = {}; r.querySelectorAll('[data-f]').forEach(function (el) { o[el.getAttribute('data-f')] = el.value.trim(); }); return o;
+  }).filter(function (o) { return o.name; });
+  return d;
+}
+function refresh() {
+  var d = collect(), total = 0, html = '';
+  CFG.power.concat(CFG.rental).forEach(function (x) {
+    var q = d[x.k]; $('row_' + x.k).classList.toggle('on', q > 0);
+    if (q) { total += q * x.p; html += '<div><span>' + esc(x.n) + ' × ' + q + '</span><span>' + money(q * x.p) + '</span></div>'; }
+  });
+  $('lines').innerHTML = html || '<div class="mut">선택한 항목이 없습니다.</div>';
+  $('total').textContent = money(total); $('total2').textContent = money(total);
+  $('n1').classList.toggle('done', !!(d.company && d.companyEn && d.products));
+  $('n2').classList.toggle('done', !!(d.name && d.email && d.mobile && (d.travelSame || d.tName)));
+  $('n3').classList.toggle('done', total > 0 || d.devices.length > 0 || !!d.otherItems);
+  $('n4').classList.toggle('done', d.agree);
+  try { localStorage.setItem(DRAFT_KEY, JSON.stringify(d)); } catch (e) {}
+}
+function restore() {
+  var d = null; try { d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); } catch (e) {}
+  if (!d) { addDevice(); return; }
+  Object.keys(d).forEach(function (k) {
+    var el = $(k); if (!el || k === 'devices') return;
+    if (el.type === 'checkbox') el.checked = !!d[k]; else el.value = d[k];
+  });
+  $('travelBox').style.display = $('travelSame').checked ? 'none' : 'block';
+  (d.devices && d.devices.length ? d.devices : [{}]).forEach(addDevice);
+}
+function showErr(msg, focusId) {
+  var e = $('err'); e.textContent = msg; e.style.display = 'block';
+  document.querySelectorAll('.bad').forEach(function (x) { x.classList.remove('bad'); });
+  if (focusId && $(focusId)) { $(focusId).classList.add('bad'); $(focusId).scrollIntoView({ behavior: 'smooth', block: 'center' }); $(focusId).focus({ preventScroll: true }); }
+  else e.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function submitForm() {
+  $('err').style.display = 'none';
+  var d = collect();
+  var req = [['company', '회사명'], ['companyEn', '영문 회사명'], ['products', '전시 품목'], ['name', '담당자 성명'], ['email', '이메일'], ['mobile', '휴대폰']];
+  for (var i = 0; i < req.length; i++) if (!d[req[i][0]]) return showErr(req[i][1] + '을(를) 입력해 주세요.', req[i][0]);
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) return showErr('이메일 형식을 확인해 주세요.', 'email');
+  if (!d.travelSame && !d.tName) return showErr('현장 출장자 성명을 입력해 주세요.', 'tName');
+  if (!d.agree) return showErr('마지막 안내 사항 확인에 체크해 주세요.', 'agree');
+  $('submitBtn').disabled = true; $('spin').classList.add('on');
+  call('applySubmit', d).then(function (r) {
+    $('spin').classList.remove('on');
+    try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+    window.scrollTo(0, 0);
+    $('root').innerHTML = '<div class="card done-card"><div class="ok">✓</div><h1 style="font-size:26px">' + (r.updated ? '수정 내용이 반영되었습니다' : '신청이 접수되었습니다') + '</h1>' +
+      '<p class="mut">접수번호 <b style="color:var(--ink)">' + esc(r.no) + '</b></p>' +
+      (r.total ? '<p>추가 전력·비품 합계 <b>' + money(r.total) + '</b></p>' : '') +
+      '<p class="mut">' + (r.mail ? esc(d.email) + '로 접수 확인 메일을 보냈습니다. 입금 계좌와 로고 제출 방법이 함께 안내되어 있습니다.' : '확인 메일 발송이 지연되고 있습니다. 운영사무국에서 따로 연락드리겠습니다.') + '</p>' +
+      '<p class="mut small">내용을 고치려면 이 페이지를 다시 열어 같은 회사명과 이메일로 제출해 주세요.<br>문의: jennifer@hyfive.world</p></div>';
+  }).catch(function (e) { $('spin').classList.remove('on'); $('submitBtn').disabled = false; showErr(e.message); });
+}
+
+(function init() {
+  CFG.power.forEach(function (x) { $('powerList').insertAdjacentHTML('beforeend', itemRow(x)); });
+  CFG.rental.forEach(function (x) { $('rentalList').insertAdjacentHTML('beforeend', itemRow(x)); });
+  restore();
+  document.getElementById('form').addEventListener('input', refresh);
+  refresh();
+})();
+</script>
+</body>
+</html>
