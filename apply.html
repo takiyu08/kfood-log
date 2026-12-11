@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<title>2027 NPEW 한국관 참가 신청 · Hyfive Marketing</title>
+<title>2027 NPEW 한국관 참가 신청 · FinDig Marketing</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
@@ -75,7 +75,7 @@ textarea{min-height:90px;resize:vertical}
 </style>
 </head>
 <body>
-<header><div class="logo">🌱</div>Hyfive Marketing</header>
+<header><img src="findig-logo.png" alt="FinDig" style="height:34px;border-radius:4px"><span>FinDig Marketing</span></header>
 <div id="root">
 <div class="wrap">
   <div class="hero">
@@ -89,8 +89,8 @@ textarea{min-height:90px;resize:vertical}
       <h2><span class="num">1</span>회사 정보</h2>
       <p class="desc">부스 간판과 안내 자료에 쓰이는 정보입니다.</p>
       <div class="grid">
-        <div><label>회사명 (국문)<span class="req">*</span></label><input id="company" placeholder="예) 주식회사 하이파이브푸드"></div>
-        <div><label>영문 회사명 (부스 간판용)<span class="req">*</span></label><input id="companyEn" placeholder="예) HYFIVE FOOD" style="text-transform:uppercase"><div class="hint">간판에 이 표기 그대로 인쇄됩니다. 철자를 꼭 확인해 주세요.</div></div>
+        <div><label>회사명 (국문)<span class="req">*</span></label><input id="company" placeholder="예) 주식회사 케이푸드"></div>
+        <div><label>영문 회사명 (부스 간판용)<span class="req">*</span></label><input id="companyEn" placeholder="예) K FOOD CO." style="text-transform:uppercase"><div class="hint">간판에 이 표기 그대로 인쇄됩니다. 철자를 꼭 확인해 주세요.</div></div>
         <div class="full"><label>전시 품목<span class="req">*</span></label><input id="products" placeholder="예) 비건 고추장 소스, 쌀과자, 유자차"></div>
         <div><label>홈페이지</label><input id="homepage" placeholder="www.example.com"></div>
         <div><label>대표 전화</label><input id="phone" placeholder="02-000-0000"></div>
@@ -135,7 +135,7 @@ textarea{min-height:90px;resize:vertical}
     <section class="card" id="s4">
       <h2><span class="num">4</span>로고 파일 · 확인</h2>
       <p class="desc">인포데스크와 부스 그래픽에 쓰일 로고는 이메일로 받습니다.</p>
-      <div class="notice">로고·그래픽 파일을 <b>jennifer@hyfive.world</b>로 보내 주세요.
+      <div class="notice">로고·그래픽 파일을 <b>findigusa@gmail.com</b>로 보내 주세요.
         <ul><li>파일 형식: <b>ai, psd, eps만 가능</b> (jpg, png 불가)</li><li>실제 인쇄 크기에 맞는 고화질 파일</li><li>받으면 확인 메일을 드리고, 못 받으면 다시 연락드립니다.</li></ul></div>
       <label class="toggle"><input type="checkbox" id="logoOk" onchange="refresh()">로고 파일 안내를 확인했습니다 (보냈거나 보낼 예정)</label>
       <label>요청사항</label><textarea id="note" placeholder="부스 배치, 시식 계획 등 운영사무국에 전할 내용이 있으면 적어 주세요."></textarea>
@@ -258,7 +258,7 @@ function submitForm() {
       '<p class="mut">접수번호 <b style="color:var(--ink)">' + esc(r.no) + '</b></p>' +
       (r.total ? '<p>추가 전력·비품 합계 <b>' + money(r.total) + '</b></p>' : '') +
       '<p class="mut">' + (r.mail ? esc(d.email) + '로 접수 확인 메일을 보냈습니다. 입금 계좌와 로고 제출 방법이 함께 안내되어 있습니다.' : '확인 메일 발송이 지연되고 있습니다. 운영사무국에서 따로 연락드리겠습니다.') + '</p>' +
-      '<p class="mut small">내용을 고치려면 이 페이지를 다시 열어 같은 회사명과 이메일로 제출해 주세요.<br>문의: jennifer@hyfive.world</p></div>';
+      '<p class="mut small">내용을 고치려면 이 페이지를 다시 열어 같은 회사명과 이메일로 제출해 주세요.<br>문의: findigusa@gmail.com</p></div>';
   }).catch(function (e) { $('spin').classList.remove('on'); $('submitBtn').disabled = false; showErr(e.message); });
 }
 
