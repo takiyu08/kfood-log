@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<title>K-Food Marketing 상담일지 시스템</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<style>
+:root{--g:#2f7a3e;--g2:#3f9a4f;--gl:#e8f3ea;--ink:#1d2a20;--mut:#6b776e;--line:#dfe6e0;--bg:#f6faf6;--red:#c0392b;--amber:#b7791f}
+*{box-sizing:border-box}
+body{margin:0;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:linear-gradient(160deg,#eef7ef 0%,#fbfdfb 45%,#f2f8f2 100%);min-height:100vh;font-size:15px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;max-width:1280px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--g);color:#fff;display:grid;place-items:center;font-size:18px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 22px 60px}
+.narrow{max-width:520px;margin:0 auto}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 2px 10px rgba(30,70,40,.05)}
+.hero{text-align:center;margin:56px 0 28px}
+.pill{display:inline-block;background:var(--gl);color:var(--g);border:1px solid #cfe5d3;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+h1{font-size:30px;margin:14px 0 8px;letter-spacing:-.5px}
+h2{font-size:20px;margin:0 0 12px}
+.mut{color:var(--mut)} .small{font-size:13px}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cfd8d1;border-radius:10px;font:inherit;background:#fff;color:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid #b5dcbc;border-color:var(--g2)}
+textarea{min-height:140px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#f3f7f3}
+.btn.pri{background:linear-gradient(90deg,var(--g),var(--g2));color:#fff;border:0}
+.btn.pri:hover{filter:brightness(1.05)}
+.btn.big{width:100%;padding:14px;font-size:16px;margin-top:18px}
+.btn.danger{color:var(--red);border-color:#f0c9c4}
+.btn.sm{padding:6px 10px;font-size:13px}
+.btn:disabled{opacity:.55;cursor:default}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row>*{flex:1 1 160px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 14px}
+@media(max-width:640px){.grid2,.grid3{grid-template-columns:1fr}h1{font-size:25px}.hide-m{display:none}}
+.err{background:#fdecea;color:var(--red);border-radius:10px;padding:10px 12px;margin-top:12px;font-size:14px;display:none;white-space:pre-wrap}
+.ok{background:var(--gl);color:var(--g);border-radius:10px;padding:10px 12px;margin-top:12px;font-size:14px;display:none}
+.logcard{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px;background:#fff}
+.logcard .t{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.logcard b{font-size:16px}
+.tag{display:inline-block;background:#f1f4f1;border-radius:6px;padding:2px 8px;font-size:12px;margin:6px 6px 0 0;color:#3d4a40}
+.amt{font-weight:800;color:var(--g)}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0 16px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:8px 0 18px;overflow-x:auto}
+.tabs button{border:0;background:none;padding:12px 16px;font:inherit;font-weight:700;color:var(--mut);cursor:pointer;border-bottom:3px solid transparent}
+.tabs button.on{color:var(--g);border-bottom-color:var(--g)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+@media(max-width:800px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi .v{font-size:24px;font-weight:800;margin-top:4px}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
+th,td{border-bottom:1px solid #edf1ed;padding:9px 10px;text-align:left;vertical-align:top}
+th{background:#f3f8f3;font-weight:700;position:sticky;top:0;z-index:1;white-space:nowrap}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.click{cursor:pointer} tr.click:hover td{background:#f7fbf7}
+.tblwrap{border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:70vh}
+.st{font-weight:700;font-size:13px;border-radius:999px;padding:3px 10px;display:inline-block}
+.st.none{background:#fdecea;color:var(--red)} .st.some{background:#fff4e0;color:var(--amber)} .st.done{background:var(--gl);color:var(--g)}
+.modal{position:fixed;inset:0;background:rgba(20,35,25,.45);display:none;align-items:flex-start;justify-content:center;padding:30px 12px;overflow:auto;z-index:50}
+.modal.on{display:flex}
+.modal .card{width:100%;max-width:760px}
+.sum{background:var(--gl);border-radius:10px;padding:10px 12px;margin-top:14px;font-weight:700;display:flex;justify-content:space-between}
+.hint{font-size:12px;color:var(--mut);margin-top:4px}
+.spin{position:fixed;inset:0;background:rgba(255,255,255,.6);display:none;place-items:center;z-index:80;font-weight:700;color:var(--g)}
+.spin.on{display:grid}
+.clip{max-width:420px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid #cfd8d1;background:#fff;color:var(--ink);border-radius:999px;padding:8px 13px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--g);color:#fff;border-color:var(--g);font-weight:700}
+a{color:var(--g)}
+code{background:#f1f4f1;padding:2px 6px;border-radius:6px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="logo">🌱</div>K-Food Marketing</div>
+  <div id="topRight"></div>
+</header>
+<main class="wrap" id="app"></main>
+
+<div class="modal" id="modal"><div class="card" id="modalCard"></div></div>
+<div class="spin" id="spin"><div id="spinMsg">처리 중...</div></div>
+
+<script>
+var API_URL = 'https://script.google.com/macros/s/AKfycbzsfRcFZZ6mr62IGqs9wmxtszojo1tzmcP9YVejTOgDn67nSY8clVApAnySZUAJE4Mp/exec';
+var MODE = /(^|[?&#])admin\b/.test(location.search + location.hash) ? 'admin' : 'booth';
+function appBase() { return location.origin + location.pathname; }
+var S = { opts: null, booth: null, company: '', event: null, logs: [], token: null, admin: null, tab: 'status', filter: { booth: '', date: '', q: '' } };
+
+/* ---------- helpers ---------- */
+function $(id) { return document.getElementById(id); }
+function esc(v) { return String(v === undefined || v === null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function money(n) { return '$' + Number(n || 0).toLocaleString('en-US'); }
+function num(v) { var n = Number(String(v || '').replace(/[^0-9.]/g, '')); return isFinite(n) ? n : 0; }
+function total(l) { return num(l.consultAmt) + num(l.mouAmt) + num(l.contractAmt); }
+function call(fn) {
+  var args = Array.prototype.slice.call(arguments, 1);
+  return fetch(API_URL, { method: 'POST', credentials: 'omit', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args }) })
+    .then(function (r) { if (!r.ok) throw new Error('서버 오류 (' + r.status + ')'); return r.json(); }, function () { throw new Error('서버에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.'); })
+    .then(function (j) { if (!j.ok) throw new Error(j.error || '오류가 발생했습니다.'); return j.result; });
+}
+function busy(on, msg) { $('spinMsg').textContent = msg || '처리 중...'; $('spin').classList.toggle('on', !!on); }
+function showErr(id, e) { var el = $(id); if (!el) { alert(e.message || e); return; } el.textContent = (e && e.message) || String(e); el.style.display = 'block'; }
+function hideMsg(id) { var el = $(id); if (el) el.style.display = 'none'; }
+function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
+function openModal(html) { $('modalCard').innerHTML = html; $('modal').classList.add('on'); window.scrollTo(0, 0); }
+function closeModal() { $('modal').classList.remove('on'); $('modalCard').innerHTML = ''; }
+function options(list, sel, blank) { return (blank ? '<option value="">' + esc(blank) + '</option>' : '') + list.map(function (o) { return '<option' + (o === sel ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join(''); }
+
+/* ---------- log form (shared) ---------- */
+function chips(id, list, sel, extra) {
+  return '<div class="chips" id="c_' + id + '">' + list.map(function (o) {
+    return '<button type="button" class="chip' + (o === sel ? ' on' : '') + '" data-v="' + esc(o) + '" onclick="pick(\'' + id + '\',this)">' + esc(o) + '</button>'; }).join('') +
+    '</div><input type="hidden" id="f_' + id + '" value="' + esc(sel || '') + '">';
+}
+function pick(id, btn) {
+  var box = $('c_' + id), cur = $('f_' + id), v = btn.getAttribute('data-v');
+  var same = cur.value === v && id !== 'date' && id !== 'country';
+  Array.prototype.forEach.call(box.children, function (b) { b.classList.remove('on'); });
+  if (same) { cur.value = ''; } else { btn.classList.add('on'); cur.value = v; }
+  if (id === 'country') $('otherWrap').style.display = cur.value === '기타' ? 'block' : 'none';
+}
+function logFormHtml(l, ev, adminBooths) {
+  l = l || {};
+  var o = S.opts;
+  var dates = (ev && ev.dates) || [];
+  var today = new Date(); var t = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+  var d = l.date || (dates.indexOf(t) >= 0 ? t : dates[dates.length - 1]);
+  var boothSel = adminBooths ? '<label>부스 / 업체 *</label><select id="f_booth">' + adminBooths.map(function (b) { return '<option value="' + esc(b.booth) + '"' + (b.booth === l.booth ? ' selected' : '') + '>' + esc(b.booth + ' · ' + b.company) + '</option>'; }).join('') + '</select>' : '';
+  return '' +
+    '<h2>' + (l.id ? '상담일지 수정' : '새 상담일지') + '</h2>' + boothSel +
+    '<label>상담일자 *</label>' + chips('date', dates, d) +
+    '<div class="grid2">' +
+    '<div><label>바이어명 *</label><input id="f_buyer" value="' + esc(l.buyer) + '" placeholder="예) Weee Inc"></div>' +
+    '<div><label>상담품목</label><input id="f_item" value="' + esc(l.item) + '" placeholder="예) 떡 디저트"></div>' +
+    '</div>' +
+    '<label>국가 *</label>' + chips('country', o.countries, l.country) +
+    '<div id="otherWrap" style="display:' + (l.country === '기타' ? 'block' : 'none') + '"><input id="f_countryOther" style="margin-top:8px" value="' + esc(l.countryOther) + '" placeholder="국가명 입력 (예: 과테말라)"></div>' +
+    '<div class="grid3">' +
+    '<div><label>업종</label>' + chips('industry', o.industries, l.industry) + '</div>' +
+    '<div><label>분야</label>' + chips('field', o.fields, l.field) + '</div>' +
+    '<div><label>품질 (상담 수준)</label>' + chips('quality', o.qualities, l.quality) + '<div class="hint">A 매우 유망 · B 보통 · C 낮음</div></div>' +
+    '</div>' +
+    '<label>① 상담액 (USD)</label><input id="f_consultAmt" inputmode="numeric" value="' + esc(l.consultAmt || '') + '" placeholder="예) 20000" oninput="calcSum()">' +
+    '<div class="grid2">' +
+    '<div><label>MOU 체결 수 (건)</label><input id="f_mouCount" inputmode="numeric" value="' + esc(l.mouCount || '') + '" placeholder="0"></div>' +
+    '<div><label>② MOU 금액 (USD)</label><input id="f_mouAmt" inputmode="numeric" value="' + esc(l.mouAmt || '') + '" placeholder="0" oninput="calcSum()"></div>' +
+    '<div><label>현장계약 수 (건)</label><input id="f_contractCount" inputmode="numeric" value="' + esc(l.contractCount || '') + '" placeholder="0"></div>' +
+    '<div><label>③ 현장계약 금액 (USD)</label><input id="f_contractAmt" inputmode="numeric" value="' + esc(l.contractAmt || '') + '" placeholder="0" oninput="calcSum()"></div>' +
+    '</div>' +
+    '<div class="hint">건수 칸에는 건수만, 금액 칸에는 금액만 입력해 주세요.</div>' +
+    '<div class="sum"><span>상담총액 (①+②+③)</span><span id="f_sum">$0</span></div>' +
+    '<label>상담내용</label><textarea id="f_content" placeholder="바이어 소개, 관심 제품, 요청사항(가격·MOQ·패키지·유통기한 등), 후속 진행사항">' + esc(l.content) + '</textarea>' +
+    '<div class="err" id="formErr"></div>' +
+    '<div class="row" style="margin-top:16px"><button class="btn" onclick="closeModal()">취소</button><button class="btn pri" id="saveBtn" onclick="submitLog(\'' + esc(l.id || '') + '\')">저장</button></div>';
+}
+function calcSum() { var el = $('f_sum'); if (el) el.textContent = money(num($('f_consultAmt').value) + num($('f_mouAmt').value) + num($('f_contractAmt').value)); }
+function readForm(id) {
+  var g = function (k) { var el = $('f_' + k); return el ? el.value : ''; };
+  return { id: id || '', booth: g('booth'), date: g('date'), buyer: g('buyer'), country: g('country'), countryOther: g('countryOther'), item: g('item'),
+    industry: g('industry'), field: g('field'), quality: g('quality'), content: g('content'),
+    consultAmt: num(g('consultAmt')), mouCount: num(g('mouCount')), mouAmt: num(g('mouAmt')), contractCount: num(g('contractCount')), contractAmt: num(g('contractAmt')) };
+}
+function submitLog(id) {
+  hideMsg('formErr');
+  var data = readForm(id);
+  if (!data.buyer.trim()) return showErr('formErr', '바이어명을 입력해 주세요.');
+  if (!data.country) return showErr('formErr', '국가를 선택해 주세요.');
+  if (data.mouCount > 100 || data.contractCount > 100) return showErr('formErr', 'MOU 수와 현장계약 수는 건수(0~100)로 입력해 주세요. 금액은 금액 칸에 입력합니다.');
+  $('saveBtn').disabled = true;
+  var p = MODE === 'admin' ? call('adminSaveLog', S.token, S.admin.event.id, data).then(function () { return loadAdmin(); }) : call('boothSaveLog', S.booth, data).then(function (logs) { S.logs = logs; renderBooth(); });
+  p.then(closeModal).catch(function (e) { $('saveBtn').disabled = false; showErr('formErr', e); });
+}
+
+/* ================= BOOTH MODE ================= */
+function renderBoothLogin() {
+  $('topRight').innerHTML = '';
+  var ev = S.opts && S.opts.event;
+  $('app').innerHTML = '<div class="narrow"><div class="hero"><span class="pill">' + esc(ev ? ev.name : '상담일지') + '</span>' +
+    '<h1>상담일지 관리 시스템</h1><div class="mut">부스번호만 입력하면 바로 상담일지를 작성·관리할 수 있습니다.</div></div>' +
+    '<div class="card"><label>부스번호</label><input id="boothIn" placeholder="예) S4" autocapitalize="characters" onkeydown="if(event.key===\'Enter\')boothLogin()">' +
+    '<div class="hint">로그인 없이 부스번호만 입력합니다.</div><div class="err" id="loginErr"></div>' +
+    '<button class="btn pri big" id="loginBtn" onclick="boothLogin()">확인 →</button></div>' +
+    '<p class="mut small" style="text-align:center;margin-top:18px">행사 기간 동안 작성 횟수에는 제한이 없습니다 · 데스크탑·태블릿·모바일 모두 지원</p></div>';
+  var saved = store('kfood_booth'); if (saved) $('boothIn').value = saved;
+}
+function boothLogin(auto) {
+  var b = auto || $('boothIn').value;
+  if (!auto) hideMsg('loginErr');
+  if (!String(b).trim()) return showErr('loginErr', '부스번호를 입력해 주세요.');
+  if (!auto) $('loginBtn').disabled = true;
+  busy(true, '확인 중...');
+  call('boothLogin', b).then(function (r) {
+    busy(false);
+    S.booth = r.booth; S.company = r.company; S.event = r.event; S.logs = r.logs;
+    store('kfood_booth', r.booth);
+    renderBooth();
+  }).catch(function (e) { busy(false); if (auto) { store('kfood_booth', null); renderBoothLogin(); return; } $('loginBtn').disabled = false; showErr('loginErr', e); });
+}
+function boothLogout() { store('kfood_booth', null); S.booth = null; renderBoothLogin(); }
+function renderBooth() {
+  $('topRight').innerHTML = '<button class="btn sm" onclick="boothLogout()">나가기</button>';
+  var L = S.logs;
+  var sumAll = L.reduce(function (s, l) { return s + total(l); }, 0);
+  var html = '<div class="narrow" style="max-width:760px"><div class="card" style="margin-top:10px">' +
+    '<span class="pill">' + esc(S.event.name) + '</span>' +
+    '<h1 style="font-size:24px">' + esc(S.company) + '</h1><div class="mut">부스 ' + esc(S.booth) + ' · 작성 ' + L.length + '건 · 상담총액 ' + money(sumAll) + '</div>' +
+    '<button class="btn pri big" onclick="newBoothLog()">+ 새 상담일지 작성</button></div>';
+  if (!L.length) html += '<p class="mut" style="text-align:center;margin-top:30px">아직 작성한 상담일지가 없습니다.</p>';
+  L.forEach(function (l) {
+    html += '<div class="logcard"><div class="t"><div><b>' + esc(l.buyer) + '</b><div class="mut small">' + esc(l.date) + ' · ' + esc(l.country === '기타' ? l.countryOther : l.country) + (l.item ? ' · ' + esc(l.item) : '') + '</div></div>' +
+      '<div class="amt">' + money(total(l)) + '</div></div>' +
+      (l.quality ? '<span class="tag">품질 ' + esc(l.quality) + '</span>' : '') + (l.industry ? '<span class="tag">' + esc(l.industry) + '</span>' : '') + (l.field ? '<span class="tag">' + esc(l.field) + '</span>' : '') +
+      (l.mouCount ? '<span class="tag">MOU ' + esc(l.mouCount) + '건</span>' : '') + (l.contractCount ? '<span class="tag">현장계약 ' + esc(l.contractCount) + '건</span>' : '') +
+      (l.content ? '<div class="small clip" style="margin-top:8px">' + esc(l.content) + '</div>' : '') +
+      '<div class="row" style="margin-top:10px"><button class="btn sm" onclick="editBoothLog(\'' + esc(l.id) + '\')">수정</button><button class="btn sm danger" onclick="delBoothLog(\'' + esc(l.id) + '\')">삭제</button></div></div>';
+  });
+  $('app').innerHTML = html + '</div>';
+}
+function newBoothLog() { openModal(logFormHtml({}, S.event)); calcSum(); }
+function editBoothLog(id) { var l = S.logs.filter(function (x) { return x.id === id; })[0]; openModal(logFormHtml(l, S.event)); calcSum(); }
+function delBoothLog(id) {
+  if (!confirm('이 상담일지를 삭제할까요? 되돌릴 수 없습니다.')) return;
+  busy(true); call('boothDeleteLog', S.booth, id).then(function (logs) { busy(false); S.logs = logs; renderBooth(); }).catch(function (e) { busy(false); alert(e.message); });
+}
+
+/* ================= ADMIN MODE ================= */
+function renderAdminLogin() {
+  $('topRight').innerHTML = '';
+  $('app').innerHTML = '<div class="narrow"><div class="hero"><div class="logo" style="margin:0 auto;width:52px;height:52px;font-size:24px">🛡️</div><h1>관리자 접속</h1><div class="mut">PIN 번호를 입력해 주세요.</div></div>' +
+    '<div class="card"><label>PIN</label><input id="pinIn" type="password" inputmode="numeric" onkeydown="if(event.key===\'Enter\')adminLogin()">' +
+    '<div class="err" id="loginErr"></div><button class="btn pri big" id="loginBtn" onclick="adminLogin()">접속하기</button></div></div>';
+}
+function adminLogin() {
+  hideMsg('loginErr'); $('loginBtn').disabled = true;
+  call('adminLogin', $('pinIn').value).then(function (t) { S.token = t; try { sessionStorage.setItem('kfood_admin', t); } catch (e) {} return loadAdmin(); })
+    .catch(function (e) { $('loginBtn').disabled = false; showErr('loginErr', e); });
+}
+function adminLogout() { try { sessionStorage.removeItem('kfood_admin'); } catch (e) {} S.token = null; renderAdminLogin(); }
+function loadAdmin(eventId) {
+  busy(true, '불러오는 중...');
+  return call('adminGetData', S.token, eventId || (S.admin && S.admin.event && S.admin.event.id) || '').then(function (d) {
+    busy(false); S.admin = d; S.opts = d.options; renderAdmin();
+  }).catch(function (e) { busy(false); if (/만료/.test(e.message)) return adminLogout(); alert(e.message); });
+}
+function setTab(t) { S.tab = t; renderAdmin(); }
+function renderAdmin() {
+  var d = S.admin;
+  $('topRight').innerHTML = '<button class="btn sm" onclick="adminLogout()">로그아웃</button>';
+  var evSel = '<select style="width:auto;min-width:220px" onchange="loadAdmin(this.value)">' + d.events.map(function (e) {
+    return '<option value="' + esc(e.id) + '"' + (d.event && e.id === d.event.id ? ' selected' : '') + '>' + esc(e.name) + (e.active === 'Y' ? ' (진행 중)' : '') + '</option>'; }).join('') + '</select>';
+  var html = '<div class="toolbar"><h2 style="margin:0;flex:0 0 auto">관리자</h2>' + evSel +
+    '<span style="flex:1"></span>' +
+    '<label style="margin:0;font-weight:600;display:flex;gap:6px;align-items:center"><input type="checkbox" id="withSum" style="width:auto"' + (d.hasKey ? ' checked' : ' disabled') + '> GPT 요약 포함</label>' +
+    '<button class="btn pri" onclick="downloadExcel()">⬇ 엑셀 다운로드</button></div>' +
+    '<div class="tabs">' + [['status', '입력 현황'], ['logs', '상담일지'], ['booths', '부스 관리'], ['settings', '행사·설정']].map(function (t) {
+      return '<button class="' + (S.tab === t[0] ? 'on' : '') + '" onclick="setTab(\'' + t[0] + '\')">' + t[1] + '</button>'; }).join('') + '</div><div id="tabBody"></div>';
+  $('app').innerHTML = html;
+  if (!d.event) { $('tabBody').innerHTML = '<div class="card">행사가 없습니다. 행사·설정 탭에서 행사를 만들어 주세요.</div>'; if (S.tab !== 'settings') return; }
+  ({ status: tabStatus, logs: tabLogs, booths: tabBooths, settings: tabSettings })[S.tab]();
+}
+function boothStats() {
+  var d = S.admin, m = {};
+  d.booths.forEach(function (b) { m[b.booth] = { booth: b.booth, company: b.company, n: 0, consult: 0, tot: 0, last: '' }; });
+  d.logs.forEach(function (l) {
+    var r = m[l.booth] || (m[l.booth] = { booth: l.booth, company: l.company + ' (미등록)', n: 0, consult: 0, tot: 0, last: '' });
+    r.n++; r.consult += num(l.consultAmt); r.tot += total(l); if ((l.updatedAt || '') > r.last) r.last = l.updatedAt;
+  });
+  return Object.keys(m).map(function (k) { return m[k]; });
+}
+function tabStatus() {
+  var d = S.admin, st = boothStats();
+  var done = st.filter(function (r) { return r.n > 0; }).length;
+  var tot = d.logs.reduce(function (s, l) { return s + total(l); }, 0);
+  var html = '<div class="kpis">' +
+    '<div class="kpi"><div class="mut small">참가 업체</div><div class="v">' + st.length + '개사</div></div>' +
+    '<div class="kpi"><div class="mut small">입력 업체</div><div class="v">' + done + ' / ' + st.length + '</div></div>' +
+    '<div class="kpi"><div class="mut small">상담일지</div><div class="v">' + d.logs.length + '건</div></div>' +
+    '<div class="kpi"><div class="mut small">상담총액</div><div class="v">' + money(tot) + '</div></div></div>';
+  var sortSel = S.statusSort || 'booth';
+  st.sort(sortSel === 'n' ? function (a, b) { return b.n - a.n; } : sortSel === 'tot' ? function (a, b) { return b.tot - a.tot; } : function (a, b) { return String(a.booth).localeCompare(String(b.booth), 'ko', { numeric: true }); });
+  html += '<div class="toolbar"><span class="mut small">정렬</span><select style="width:auto" onchange="S.statusSort=this.value;renderAdmin()">' +
+    [['booth', '부스번호순'], ['n', '건수 많은 순'], ['tot', '상담총액 큰 순']].map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === sortSel ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>' +
+    '<span class="mut small">업체를 누르면 그 업체의 상담일지로 이동합니다.</span></div>';
+  html += '<div class="tblwrap"><table><thead><tr><th>부스</th><th>업체명</th><th>상태</th><th class="n">건수</th><th class="n">①상담액</th><th class="n">상담총액</th><th class="hide-m">마지막 입력</th></tr></thead><tbody>' +
+    st.map(function (r) {
+      var cls = r.n === 0 ? 'none' : (r.n < 5 ? 'some' : 'done'), lab = r.n === 0 ? '미입력' : (r.n < 5 ? '입력 중' : '입력 완료');
+      return '<tr class="click" onclick="S.filter.booth=\'' + esc(r.booth) + '\';setTab(\'logs\')"><td><b>' + esc(r.booth) + '</b></td><td>' + esc(r.company) + '</td><td><span class="st ' + cls + '">' + lab + '</span></td>' +
+        '<td class="n">' + r.n + '</td><td class="n">' + money(r.consult) + '</td><td class="n">' + money(r.tot) + '</td><td class="hide-m mut small">' + esc(r.last) + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+  $('tabBody').innerHTML = html;
+}
+function tabLogs() {
+  var d = S.admin, f = S.filter;
+  var booths = d.booths.slice().sort(function (a, b) { return String(a.booth).localeCompare(String(b.booth), 'ko', { numeric: true }); });
+  var list = d.logs.filter(function (l) {
+    if (f.booth && l.booth !== f.booth) return false;
+    if (f.date && l.date !== f.date) return false;
+    if (f.q) { var q = f.q.toLowerCase(); if ([l.buyer, l.company, l.item, l.content, l.country, l.countryOther].join(' ').toLowerCase().indexOf(q) < 0) return false; }
+    return true;
+  }).sort(function (a, b) { return String(a.date).localeCompare(String(b.date)) || String(a.booth).localeCompare(String(b.booth), 'ko', { numeric: true }) || String(a.createdAt).localeCompare(String(b.createdAt)); });
+  var html = '<div class="toolbar">' +
+    '<select style="width:auto" onchange="S.filter.booth=this.value;renderAdmin()"><option value="">전체 업체</option>' + booths.map(function (b) { return '<option value="' + esc(b.booth) + '"' + (b.booth === f.booth ? ' selected' : '') + '>' + esc(b.booth + ' · ' + b.company) + '</option>'; }).join('') + '</select>' +
+    '<select style="width:auto" onchange="S.filter.date=this.value;renderAdmin()"><option value="">전체 날짜</option>' + options(d.event.dates, f.date) + '</select>' +
+    '<input style="width:220px" placeholder="바이어·품목·내용 검색" value="' + esc(f.q) + '" onchange="S.filter.q=this.value;renderAdmin()">' +
+    '<span style="flex:1"></span><span class="mut small">' + list.length + '건</span>' +
+    '<button class="btn pri" onclick="adminNewLog()"' + (booths.length ? '' : ' disabled') + '>+ 직접 추가</button></div>';
+  html += '<div class="tblwrap"><table><thead><tr><th>날짜</th><th>부스</th><th>업체명</th><th>바이어</th><th>국가</th><th>품목</th><th class="n">①상담액</th><th class="n">MOU</th><th class="n">계약</th><th class="n">총액</th><th>품질</th><th class="hide-m">상담내용</th></tr></thead><tbody>' +
+    list.map(function (l) {
+      return '<tr class="click" onclick="adminEditLog(\'' + esc(l.id) + '\')"><td>' + esc(l.date) + '</td><td>' + esc(l.booth) + '</td><td>' + esc(l.company) + '</td><td>' + esc(l.buyer) + '</td>' +
+        '<td>' + esc(l.country === '기타' ? '기타(' + l.countryOther + ')' : l.country) + '</td><td>' + esc(l.item) + '</td><td class="n">' + money(l.consultAmt) + '</td>' +
+        '<td class="n">' + (l.mouCount ? esc(l.mouCount) + '건 / ' + money(l.mouAmt) : '') + '</td><td class="n">' + (l.contractCount ? esc(l.contractCount) + '건 / ' + money(l.contractAmt) : '') + '</td>' +
+        '<td class="n"><b>' + money(total(l)) + '</b></td><td>' + esc(l.quality) + '</td><td class="hide-m"><div class="clip small">' + esc(l.content) + '</div></td></tr>';
+    }).join('') + '</tbody></table></div>' + (list.length ? '' : '<p class="mut" style="text-align:center">상담일지가 없습니다.</p>');
+  $('tabBody').innerHTML = html;
+}
+function adminBoothList() { return S.admin.booths.slice().sort(function (a, b) { return String(a.booth).localeCompare(String(b.booth), 'ko', { numeric: true }); }); }
+function adminNewLog() { openModal(logFormHtml({ booth: S.filter.booth }, S.admin.event, adminBoothList())); calcSum(); }
+function adminEditLog(id) {
+  var l = S.admin.logs.filter(function (x) { return x.id === id; })[0];
+  openModal(logFormHtml(l, S.admin.event, adminBoothList()) + '<div style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px" class="row"><span class="mut small">작성 ' + esc(l.createdAt) + ' · 수정 ' + esc(l.updatedAt) + ' (' + (l.editedBy === 'admin' ? '관리자' : '업체') + ')</span><button class="btn sm danger" style="flex:0 0 auto" onclick="adminDelLog(\'' + esc(l.id) + '\')">이 상담일지 삭제</button></div>');
+  calcSum();
+}
+function adminDelLog(id) {
+  if (!confirm('이 상담일지를 삭제할까요? 되돌릴 수 없습니다.')) return;
+  call('adminDeleteLog', S.token, id).then(function () { closeModal(); return loadAdmin(); }).catch(function (e) { alert(e.message); });
+}
+function tabBooths() {
+  var d = S.admin, cnt = {};
+  d.logs.forEach(function (l) { cnt[l.booth] = (cnt[l.booth] || 0) + 1; });
+  var html = '<div class="grid2" style="gap:18px;align-items:start"><div class="card"><h2>부스 일괄 등록</h2>' +
+    '<div class="mut small">엑셀에서 <b>부스번호 · 업체명 · (이메일)</b> 열을 복사해서 붙여 넣으세요. 한 줄에 한 업체. 같은 부스번호가 있으면 업체명이 수정됩니다.</div>' +
+    '<textarea id="boothText" style="min-height:220px;margin-top:10px" placeholder="S4\t(주)고수록식품 농업회사법인\nS9\t(주)하늘바이오"></textarea>' +
+    '<div class="err" id="boothErr"></div><div class="ok" id="boothOk"></div><button class="btn pri big" onclick="saveBooths()">등록하기</button></div>' +
+    '<div class="card"><h2>등록된 부스 (' + d.booths.length + ')</h2><div class="tblwrap" style="max-height:480px"><table><thead><tr><th>부스</th><th>업체명</th><th class="n">일지</th><th></th></tr></thead><tbody>' +
+    adminBoothList().map(function (b) { return '<tr><td><b>' + esc(b.booth) + '</b></td><td>' + esc(b.company) + '</td><td class="n">' + (cnt[b.booth] || 0) + '</td><td class="n"><button class="btn sm danger" onclick="delBooth(\'' + esc(b.booth) + '\')">삭제</button></td></tr>'; }).join('') +
+    '</tbody></table></div></div></div>';
+  $('tabBody').innerHTML = html;
+}
+function saveBooths() {
+  hideMsg('boothErr'); hideMsg('boothOk');
+  busy(true, '등록 중...');
+  call('adminSaveBooths', S.token, S.admin.event.id, $('boothText').value).then(function (r) {
+    busy(false);
+    return loadAdmin().then(function () {
+      var el = $('boothOk'); el.textContent = '신규 ' + r.added + '개, 수정 ' + r.updated + '개 등록했습니다.' + (r.skipped.length ? ' 건너뛴 줄: ' + r.skipped.join(' / ') : ''); el.style.display = 'block';
+    });
+  }).catch(function (e) { busy(false); showErr('boothErr', e); });
+}
+function delBooth(b) {
+  if (!confirm(b + ' 부스를 삭제할까요?')) return;
+  call('adminDeleteBooth', S.token, S.admin.event.id, b).then(function () { return loadAdmin(); }).catch(function (e) { alert(e.message); });
+}
+function tabSettings() {
+  var d = S.admin, ev = d.event;
+  var html = '<div class="grid2" style="gap:18px;align-items:start">' +
+    '<div class="card"><h2>' + (ev ? '현재 행사 수정' : '행사 만들기') + '</h2>' + eventForm(ev ? { id: ev.id, name: ev.name, startDate: ev.startDate, endDate: ev.endDate } : {}) +
+    (ev && d.activeId !== ev.id ? '<button class="btn" style="margin-top:10px;width:100%" onclick="makeActive(\'' + esc(ev.id) + '\')">이 행사를 진행 중으로 설정</button>' : (ev ? '<p class="mut small">✅ 업체 화면에 지금 이 행사가 열려 있습니다.</p>' : '')) +
+    '</div><div class="card"><h2>새 행사 추가</h2>' + eventForm({}, 'n') + '</div>' +
+    '<div class="card"><h2>업체용 접속 주소</h2><div class="mut small">이 주소를 업체들에게 보내 주세요. 관리자 화면은 주소 끝에 <code>?admin</code>을 붙이면 됩니다.</div>' +
+    '<input readonly style="margin-top:10px" value="' + esc(appBase()) + '" onclick="this.select()">' +
+    '<input readonly style="margin-top:8px" value="' + esc(appBase() + '?admin') + '" onclick="this.select()">' +
+    (d.dbUrl ? '<p class="small"><a href="' + esc(d.dbUrl) + '" target="_blank">데이터 구글 시트 열기 ↗</a></p>' : '') + '</div>' +
+    '<div class="card"><h2>보안 · GPT 요약</h2><label>관리자 PIN 변경 (숫자 4~8자리)</label><div class="row"><input id="newPin" type="password" inputmode="numeric"><button class="btn" style="flex:0 0 auto" onclick="changePin()">변경</button></div>' +
+    '<label>OpenAI API 키 ' + (d.hasKey ? '<span class="st done">등록됨</span>' : '<span class="st none">없음</span>') + '</label><div class="row"><input id="aiKey" type="password" placeholder="sk-..."><button class="btn" style="flex:0 0 auto" onclick="saveKey()">저장</button></div>' +
+    '<div class="hint">엑셀의 업체별 집계 시트에 들어가는 상담내용 요약을 GPT가 작성합니다. 같은 내용은 다시 요약하지 않아 비용이 절약됩니다.</div><div class="err" id="setErr"></div><div class="ok" id="setOk"></div></div></div>';
+  $('tabBody').innerHTML = html;
+}
+function eventForm(e, p) {
+  p = p || 'e';
+  return '<label>행사명</label><input id="' + p + '_name" value="' + esc(e.name) + '" placeholder="예) 2026 K-Food 수출상담회 LA">' +
+    '<div class="grid2"><div><label>시작일</label><input type="date" id="' + p + '_sd" value="' + esc(e.startDate) + '"></div><div><label>종료일</label><input type="date" id="' + p + '_ed" value="' + esc(e.endDate) + '"></div></div>' +
+    (p === 'n' ? '<label style="font-weight:600;display:flex;gap:6px;align-items:center"><input type="checkbox" id="n_act" style="width:auto" checked> 바로 진행 중으로 설정</label>' : '') +
+    '<div class="err" id="' + p + '_err"></div><button class="btn pri big" onclick="saveEvent(\'' + p + '\',\'' + esc(e.id || '') + '\')">' + (e.id ? '저장' : '행사 만들기') + '</button>';
+}
+function saveEvent(p, id) {
+  hideMsg(p + '_err');
+  var data = { id: id, name: $(p + '_name').value, startDate: $(p + '_sd').value, endDate: $(p + '_ed').value || $(p + '_sd').value, makeActive: p === 'n' && $('n_act').checked };
+  call('adminSaveEvent', S.token, data).then(function (newId) { S.filter = { booth: '', date: '', q: '' }; return loadAdmin(newId); }).catch(function (e) { showErr(p + '_err', e); });
+}
+function makeActive(id) { call('adminSetActiveEvent', S.token, id).then(function () { return loadAdmin(id); }).catch(function (e) { alert(e.message); }); }
+function changePin() {
+  hideMsg('setErr'); hideMsg('setOk');
+  call('adminSetPin', S.token, $('newPin').value).then(function () { var el = $('setOk'); el.textContent = 'PIN을 변경했습니다.'; el.style.display = 'block'; $('newPin').value = ''; }).catch(function (e) { showErr('setErr', e); });
+}
+function saveKey() {
+  hideMsg('setErr');
+  call('adminSetOpenAIKey', S.token, $('aiKey').value).then(function () { return loadAdmin(); }).catch(function (e) { showErr('setErr', e); });
+}
+
+/* ---------- Excel ---------- */
+var _excelLib = null;
+function loadExcelJS() {
+  if (window.ExcelJS) return Promise.resolve(window.ExcelJS);
+  if (_excelLib) return _excelLib;
+  _excelLib = new Promise(function (res, rej) {
+    var s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js';
+    s.onload = function () { res(window.ExcelJS); };
+    s.onerror = function () { _excelLib = null; rej(new Error('엑셀 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.')); };
+    document.head.appendChild(s);
+  });
+  return _excelLib;
+}
+function downloadExcel() {
+  var withSum = $('withSum') && $('withSum').checked;
+  busy(true, withSum ? 'GPT가 업체별 요약을 작성하는 중... (1~2분)' : '엑셀 만드는 중...');
+  Promise.all([loadExcelJS(), call('adminExportData', S.token, S.admin.event.id, withSum)]).then(function (r) {
+    var data = r[1];
+    if (!data.logs.length) throw new Error('다운로드할 상담일지가 없습니다.');
+    var wb = buildReport(r[0], data);
+    return wb.xlsx.writeBuffer().then(function (buf) {
+      busy(false);
+      var dates = data.event.dates || [];
+      var name = '상담일지_' + (data.event.name || '행사').replace(/[\\\/:*?"<>|]/g, '').trim() + '_' + (dates[0] || '') + '.xlsx';
+      var blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+      if (data.summaryError) alert('엑셀은 받았지만 GPT 요약은 빠졌습니다.\n' + data.summaryError);
+    });
+  }).catch(function (e) { busy(false); alert(e.message); });
+}
+/* Builds the 8-sheet 상담일지 Excel report. Pure function: buildReport(ExcelJS, data) -> Workbook.
+   data = { event: {name, dates}, logs: [...], summaries: { BOOTH: '요약' } } */
+function buildReport(ExcelJS, data) {
+  var COLS = ['No', '상담일자', '부스번호', '업체명', '바이어명', '국가', '상담품목', '①상담액(USD)', 'MOU 수', '②MOU금액(USD)',
+    '현장계약 수', '③현장계약금액(USD)', '상담총액(USD)', '업종', '분야', '품질', '상담내용'];
+  var WIDTHS = [6, 13, 9, 26, 24, 11, 22, 15, 9, 15, 11, 17, 15, 9, 9, 7, 70];
+  var MONEY_COLS = [8, 10, 12, 13];
+  var FONT = '맑은 고딕';
+  var HEAD_FILL = 'FFE2EFDA', GROUP_FILL = 'FFF2F8EE', TOTAL_FILL = 'FFC6E0B4';
+  var thin = { style: 'thin', color: { argb: 'FFBFBFBF' } };
+  var BORDER = { top: thin, left: thin, bottom: thin, right: thin };
+
+  var num = function (v) { var n = Number(v); return isFinite(n) ? n : 0; };
+  var total = function (l) { return num(l.consultAmt) + num(l.mouAmt) + num(l.contractAmt); };
+  var sum = function (arr, f) { return arr.reduce(function (s, x) { return s + num(typeof f === 'function' ? f(x) : x[f]); }, 0); };
+  var countryOf = function (l) { return l.country || '미지정'; };
+  var orBlank = function (v) { return v === undefined || v === null || v === '' ? '미지정' : v; };
+  var avg = function (a, n) { return n ? Math.round(a / n) : 0; };
+  var pct = function (a, n) { return n ? Math.round(a / n * 1000) / 10 : 0; };
+
+  var logs = (data.logs || []).slice().sort(function (a, b) {
+    return String(a.date).localeCompare(String(b.date)) || String(a.createdAt || '').localeCompare(String(b.createdAt || ''));
+  });
+
+  var wb = new ExcelJS.Workbook();
+  wb.creator = 'Hyfive Marketing';
+  wb.created = new Date();
+
+  function styleHeader(row, n) {
+    for (var c = 1; c <= n; c++) {
+      var cell = row.getCell(c);
+      cell.font = { name: FONT, size: 11, bold: true };
+      cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: HEAD_FILL } };
+      cell.alignment = { vertical: 'middle', horizontal: 'center', wrapText: true };
+      cell.border = BORDER;
+    }
+    row.height = 24;
+  }
+  function styleBody(row, n, opts) {
+    opts = opts || {};
+    for (var c = 1; c <= n; c++) {
+      var cell = row.getCell(c);
+      cell.font = { name: FONT, size: 10, bold: !!opts.bold };
+      cell.border = BORDER;
+      cell.alignment = { vertical: 'top', wrapText: !!(opts.wrapCols && opts.wrapCols.indexOf(c) >= 0), horizontal: opts.center && opts.center.indexOf(c) >= 0 ? 'center' : undefined };
+      if (opts.fill) cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: opts.fill } };
+      if (opts.money && opts.money.indexOf(c) >= 0) cell.numFmt = '#,##0';
+      if (opts.pctCols && opts.pctCols.indexOf(c) >= 0) cell.numFmt = '0.0';
+    }
+  }
+  function logRow(l, no) {
+    return [no, l.date, l.booth, l.company, l.buyer, countryOf(l), l.item, num(l.consultAmt), num(l.mouCount), num(l.mouAmt),
+      num(l.contractCount), num(l.contractAmt), total(l), l.industry || '', l.field || '', l.quality || '', l.content || ''];
+  }
+  function sumsRow(list) {
+    return [sum(list, 'consultAmt'), sum(list, 'mouCount'), sum(list, 'mouAmt'), sum(list, 'contractCount'), sum(list, 'contractAmt'), sum(list, total)];
+  }
+  function logSheet(name) {
+    var ws = wb.addWorksheet(name, { views: [{ state: 'frozen', ySplit: 1 }] });
+    ws.columns = WIDTHS.map(function (w) { return { width: w }; });
+    styleHeader(ws.addRow(COLS), COLS.length);
+    return ws;
+  }
+  var LOG_OPTS = { money: MONEY_COLS, wrapCols: [7, 17], center: [1, 2, 3, 6, 9, 11, 14, 15, 16] };
+  function addLogs(ws, list, numbering) {
+    list.forEach(function (l, i) { styleBody(ws.addRow(logRow(l, numbering ? numbering(i) : i + 1)), COLS.length, LOG_OPTS); });
+  }
+  function addTotalRow(ws, list, label) {
+    var r = ws.addRow(['', label || '합계', '', '', '', '', ''].concat(sumsRow(list)).concat(['', '', '', '']));
+    styleBody(r, COLS.length, { bold: true, fill: TOTAL_FILL, money: MONEY_COLS, center: [2] });
+  }
+
+  // group by company (booth)
+  var companies = {};
+  logs.forEach(function (l) {
+    var k = String(l.booth);
+    if (!companies[k]) companies[k] = { booth: l.booth, company: l.company, logs: [] };
+    companies[k].logs.push(l);
+  });
+  var companyList = Object.keys(companies).map(function (k) { return companies[k]; }).sort(function (a, b) {
+    return sum(b.logs, 'consultAmt') - sum(a.logs, 'consultAmt') || sum(b.logs, total) - sum(a.logs, total) || String(a.company).localeCompare(String(b.company));
+  });
+
+  // 1) one sheet per date
+  var dates = [];
+  logs.forEach(function (l) { if (dates.indexOf(l.date) < 0) dates.push(l.date); });
+  dates.sort();
+  dates.forEach(function (d) {
+    var ws = logSheet(d);
+    var list = logs.filter(function (l) { return l.date === d; });
+    addLogs(ws, list);
+    addTotalRow(ws, list);
+  });
+  if (!dates.length) logSheet('상담일지');
+
+  // 2) 전체 이벤트 summary
+  var wsAll = logSheet('전체 이벤트 summary');
+  addLogs(wsAll, logs);
+  addTotalRow(wsAll, logs);
+
+  // 3) 업체별 집계
+  var wsCo = logSheet('업체별 집계');
+  var tr = wsCo.addRow(['', '총합계', '', '전체 ' + companyList.length + '개사 · ' + logs.length + '건', '', '', ''].concat(sumsRow(logs)).concat(['', '', '', '']));
+  styleBody(tr, COLS.length, { bold: true, fill: TOTAL_FILL, money: MONEY_COLS, center: [2] });
+  companyList.forEach(function (c) {
+    var summary = (data.summaries || {})[String(c.booth)] || '';
+    var gr = wsCo.addRow(['', '[' + c.logs.length + '건]', c.booth, c.company, '', '', ''].concat(sumsRow(c.logs)).concat(['', '', '', summary]));
+    styleBody(gr, COLS.length, { bold: true, fill: GROUP_FILL, money: MONEY_COLS, wrapCols: [17], center: [2, 3] });
+    addLogs(wsCo, c.logs);
+  });
+
+  // 4) 업체별 상세
+  var wsDet = logSheet('업체별 상세');
+  var n = 0;
+  companyList.forEach(function (c) { addLogs(wsDet, c.logs, function () { return ++n; }); });
+
+  // generic aggregate table helper
+  function groupBy(list, keyFn) {
+    var m = {}, order = [];
+    list.forEach(function (l) { var k = keyFn(l); if (!m[k]) { m[k] = []; order.push(k); } m[k].push(l); });
+    return order.map(function (k) { return { key: k, logs: m[k] }; });
+  }
+  function sortGroups(groups, by) {
+    return groups.sort(function (a, b) {
+      if (a.key === '미지정' && b.key !== '미지정') return 1;
+      if (b.key === '미지정' && a.key !== '미지정') return -1;
+      return by(b) - by(a);
+    });
+  }
+  function uniq(list, f) { var s = {}; list.forEach(function (l) { s[f(l)] = 1; }); return Object.keys(s).length; }
+  function title(ws, text, n) { var r = ws.addRow([text]); r.getCell(1).font = { name: FONT, size: 12, bold: true }; return r; }
+
+  // 5) 국가별 집계
+  var wsCt = wb.addWorksheet('국가별 집계', { views: [{ state: 'frozen', ySplit: 1 }] });
+  wsCt.columns = [16, 10, 9, 10, 16, 9, 16, 11, 18, 16, 16].map(function (w) { return { width: w }; });
+  var ctHead = ['국가', '상담건수', '업체수', '바이어수', '①상담액(USD)', 'MOU 수', '②MOU금액(USD)', '현장계약 수', '③현장계약금액(USD)', '상담총액(USD)', '평균 상담액(USD)'];
+  styleHeader(wsCt.addRow(ctHead), ctHead.length);
+  var CT_MONEY = [5, 7, 9, 10, 11];
+  sortGroups(groupBy(logs, countryOf), function (g) { return sum(g.logs, 'consultAmt') * 1e3 + g.logs.length; }).forEach(function (g) {
+    var L = g.logs;
+    styleBody(wsCt.addRow([g.key, L.length, uniq(L, function (l) { return l.booth; }), uniq(L, function (l) { return String(l.buyer).trim().toLowerCase(); }),
+      sum(L, 'consultAmt'), sum(L, 'mouCount'), sum(L, 'mouAmt'), sum(L, 'contractCount'), sum(L, 'contractAmt'), sum(L, total), avg(sum(L, 'consultAmt'), L.length)]),
+      ctHead.length, { money: CT_MONEY, center: [2, 3, 4, 6, 8] });
+  });
+  styleBody(wsCt.addRow(['합계', logs.length, '', '', sum(logs, 'consultAmt'), sum(logs, 'mouCount'), sum(logs, 'mouAmt'), sum(logs, 'contractCount'), sum(logs, 'contractAmt'), sum(logs, total), avg(sum(logs, 'consultAmt'), logs.length)]),
+    ctHead.length, { bold: true, fill: TOTAL_FILL, money: CT_MONEY, center: [2] });
+  var others = logs.filter(function (l) { return l.country === '기타'; });
+  wsCt.addRow([]);
+  title(wsCt, '■ 기타 국가 상세 (' + others.length + '건)');
+  var otHead = ['날짜', '부스', '업체명', '바이어', '기타국가', '품목', '상담금액(USD)', '상담내용'];
+  styleHeader(wsCt.addRow(otHead), otHead.length);
+  others.forEach(function (l) {
+    styleBody(wsCt.addRow([l.date, l.booth, l.company, l.buyer, l.countryOther || '', l.item, num(l.consultAmt), l.content || '']), otHead.length, { money: [7], wrapCols: [6, 8] });
+  });
+
+  // 6) 품목·분야별
+  var wsIt = wb.addWorksheet('품목·분야별');
+  wsIt.columns = [30, 10, 16, 16, 18, 16, 16].map(function (w) { return { width: w }; });
+  var IT_MONEY = [3, 4, 5, 6, 7];
+  function aggSection(label, keyFn) {
+    title(wsIt, '■ ' + label + '별');
+    var head = [label, '상담건수', '①상담액(USD)', '②MOU금액(USD)', '③현장계약금액(USD)', '상담총액(USD)', '평균 상담액(USD)'];
+    styleHeader(wsIt.addRow(head), head.length);
+    sortGroups(groupBy(logs, keyFn), function (g) { return sum(g.logs, 'consultAmt') * 1e3 + g.logs.length; }).forEach(function (g) {
+      var L = g.logs;
+      styleBody(wsIt.addRow([g.key, L.length, sum(L, 'consultAmt'), sum(L, 'mouAmt'), sum(L, 'contractAmt'), sum(L, total), avg(sum(L, 'consultAmt'), L.length)]), head.length, { money: IT_MONEY, center: [2], wrapCols: [1] });
+    });
+    styleBody(wsIt.addRow(['합계', logs.length, sum(logs, 'consultAmt'), sum(logs, 'mouAmt'), sum(logs, 'contractAmt'), sum(logs, total), avg(sum(logs, 'consultAmt'), logs.length)]), head.length, { bold: true, fill: TOTAL_FILL, money: IT_MONEY, center: [2] });
+    wsIt.addRow([]); wsIt.addRow([]);
+  }
+  aggSection('상담품목', function (l) { return orBlank(String(l.item || '').trim()); });
+  aggSection('분야', function (l) { return orBlank(l.field); });
+  aggSection('업종', function (l) { return orBlank(l.industry); });
+
+  // 7) 품질·전환 분석
+  var wsQ = wb.addWorksheet('품질·전환 분석');
+  wsQ.columns = [10, 28, 10, 16, 16, 10, 13, 12].map(function (w) { return { width: w }; });
+  title(wsQ, '■ 품질 등급별 분포');
+  var qHead = ['등급', '건수', '비율(%)', '상담액 합계(USD)', '평균 상담액(USD)'];
+  styleHeader(wsQ.addRow(qHead), qHead.length);
+  ['A', 'B', 'C', '미지정'].forEach(function (g) {
+    var L = logs.filter(function (l) { return (l.quality || '미지정') === g; });
+    styleBody(wsQ.addRow([g, L.length, pct(L.length, logs.length), sum(L, 'consultAmt'), avg(sum(L, 'consultAmt'), L.length)]), qHead.length, { money: [4, 5], pctCols: [3], center: [1, 2, 3] });
+  });
+  wsQ.addRow([]); wsQ.addRow([]);
+  title(wsQ, '■ 업체별 전환율 Top 20 (상담 5건 이상)');
+  var cHead = ['부스', '업체명', '상담건수', 'A등급 건수', 'A비율(%)', 'MOU건수', '현장계약건수', '전환율(%)'];
+  styleHeader(wsQ.addRow(cHead), cHead.length);
+  companyList.filter(function (c) { return c.logs.length >= 5; }).map(function (c) {
+    var L = c.logs, a = L.filter(function (l) { return l.quality === 'A'; }).length;
+    var mou = sum(L, 'mouCount'), con = sum(L, 'contractCount');
+    return [c.booth, c.company, L.length, a, pct(a, L.length), mou, con, pct(mou + con, L.length)];
+  }).sort(function (x, y) { return y[7] - x[7] || y[2] - x[2]; }).slice(0, 20).forEach(function (r) {
+    styleBody(wsQ.addRow(r), cHead.length, { pctCols: [5, 8], center: [1, 3, 4, 5, 6, 7, 8] });
+  });
+
+  // 8) 바이어별 집계
+  var wsB = wb.addWorksheet('바이어별 집계', { views: [{ state: 'frozen', ySplit: 1 }] });
+  wsB.columns = [30, 14, 12, 10, 16, 16, 18, 16].map(function (w) { return { width: w }; });
+  var bHead = ['바이어명', '국가', '상담업체수', '상담건수', '①상담액(USD)', '②MOU금액(USD)', '③현장계약금액(USD)', '상담총액(USD)'];
+  styleHeader(wsB.addRow(bHead), bHead.length);
+  groupBy(logs, function (l) { return String(l.buyer || '').trim().toLowerCase().replace(/\s+/g, ' ') || '미지정'; })
+    .sort(function (a, b) { return sum(b.logs, total) - sum(a.logs, total) || b.logs.length - a.logs.length; })
+    .forEach(function (g) {
+      var L = g.logs, f = L[0];
+      var ct = f.country === '기타' ? (f.countryOther || '기타') : countryOf(f);
+      styleBody(wsB.addRow([String(f.buyer || '미지정').trim(), ct, uniq(L, function (l) { return l.booth; }), L.length, sum(L, 'consultAmt'), sum(L, 'mouAmt'), sum(L, 'contractAmt'), sum(L, total)]),
+        bHead.length, { money: [5, 6, 7, 8], center: [2, 3, 4] });
+    });
+  styleBody(wsB.addRow(['합계', '', '', logs.length, sum(logs, 'consultAmt'), sum(logs, 'mouAmt'), sum(logs, 'contractAmt'), sum(logs, total)]), bHead.length, { bold: true, fill: TOTAL_FILL, money: [5, 6, 7, 8], center: [4] });
+
+  return wb;
+}
+
+
+
+/* ---------- start ---------- */
+(function init() {
+  if (MODE === 'admin') {
+    var t = null; try { t = sessionStorage.getItem('kfood_admin'); } catch (e) {}
+    if (t) { S.token = t; loadAdmin(); } else renderAdminLogin();
+    return;
+  }
+  renderBoothLogin();
+  call('getOptions').then(function (o) {
+    S.opts = o;
+    var saved = store('kfood_booth');
+    if (saved && !S.booth) boothLogin(saved); else if (!S.booth) renderBoothLogin();
+  }).catch(function (e) { showErr('loginErr', e); });
+})();
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('modal').classList.contains('on')) closeModal(); });
+</script>
+</body>
+</html>
