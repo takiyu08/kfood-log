@@ -202,7 +202,7 @@ function boothLogin(auto) {
     renderBooth();
   }).catch(function (e) { busy(false); if (auto) { store('kfood_booth', null); renderBoothLogin(); return; } $('loginBtn').disabled = false; showErr('loginErr', e); });
 }
-function boothLogout() { store('kfood_booth', null); S.booth = null; renderBoothLogin(); }
+function boothLogout() { store('kfood_booth', null); S.booth = null; try { history.replaceState(null, '', location.pathname); } catch (e) {} renderBoothLogin(); }
 function renderBooth() {
   $('topRight').innerHTML = '<button class="btn sm" onclick="boothLogout()">나가기</button>';
   var L = S.logs;
@@ -337,8 +337,8 @@ function tabBooths() {
     '<div class="mut small">엑셀에서 <b>부스번호 · 업체명 · (이메일)</b> 열을 복사해서 붙여 넣으세요. 한 줄에 한 업체. 같은 부스번호가 있으면 업체명이 수정됩니다.</div>' +
     '<textarea id="boothText" style="min-height:220px;margin-top:10px" placeholder="S4\t(주)고수록식품 농업회사법인\nS9\t(주)하늘바이오"></textarea>' +
     '<div class="err" id="boothErr"></div><div class="ok" id="boothOk"></div><button class="btn pri big" onclick="saveBooths()">등록하기</button></div>' +
-    '<div class="card"><h2>등록된 부스 (' + d.booths.length + ')</h2><div class="tblwrap" style="max-height:480px"><table><thead><tr><th>부스</th><th>업체명</th><th class="n">일지</th><th></th></tr></thead><tbody>' +
-    adminBoothList().map(function (b) { return '<tr><td><b>' + esc(b.booth) + '</b></td><td>' + esc(b.company) + '</td><td class="n">' + (cnt[b.booth] || 0) + '</td><td class="n"><button class="btn sm danger" onclick="delBooth(\'' + esc(b.booth) + '\')">삭제</button></td></tr>'; }).join('') +
+    '<div class="card"><h2>등록된 부스 (' + d.booths.length + ')</h2><div class="toolbar"><button class="btn sm" onclick="copyAllLinks()">업체별 접속 링크 전체 복사</button><span class="mut small">엑셀에 붙여 넣으면 부스·업체명·링크 열로 나뉩니다.</span></div><div class="tblwrap" style="max-height:480px"><table><thead><tr><th>부스</th><th>업체명</th><th class="n">일지</th><th></th></tr></thead><tbody>' +
+    adminBoothList().map(function (b) { return '<tr><td><b>' + esc(b.booth) + '</b></td><td>' + esc(b.company) + '</td><td class="n">' + (cnt[b.booth] || 0) + '</td><td class="n"><button class="btn sm" onclick="copyText(boothUrl(\'' + esc(b.booth) + '\'))">링크 복사</button> <button class="btn sm danger" onclick="delBooth(\'' + esc(b.booth) + '\')">삭제</button></td></tr>'; }).join('') +
     '</tbody></table></div></div></div>';
   $('tabBody').innerHTML = html;
 }
@@ -351,6 +351,15 @@ function saveBooths() {
       var el = $('boothOk'); el.textContent = '신규 ' + r.added + '개, 수정 ' + r.updated + '개 등록했습니다.' + (r.skipped.length ? ' 건너뛴 줄: ' + r.skipped.join(' / ') : ''); el.style.display = 'block';
     });
   }).catch(function (e) { busy(false); showErr('boothErr', e); });
+}
+function boothUrl(b) { return appBase() + '?booth=' + encodeURIComponent(b); }
+function copyText(t) {
+  var done = function () { alert('복사했습니다.\n' + (t.length > 200 ? t.slice(0, 200) + '...' : t)); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function () { window.prompt('아래 내용을 복사하세요 (Cmd+C)', t); });
+  else window.prompt('아래 내용을 복사하세요 (Cmd+C)', t);
+}
+function copyAllLinks() {
+  copyText(['부스번호\t업체명\t접속 링크'].concat(adminBoothList().map(function (b) { return b.booth + '\t' + b.company + '\t' + boothUrl(b.booth); })).join('\n'));
 }
 function delBooth(b) {
   if (!confirm(b + ' 부스를 삭제할까요?')) return;
@@ -651,7 +660,7 @@ function buildReport(ExcelJS, data) {
   renderBoothLogin();
   call('getOptions').then(function (o) {
     S.opts = o;
-    var saved = store('kfood_booth');
+    var saved = new URLSearchParams(location.search).get('booth') || store('kfood_booth');
     if (saved && !S.booth) boothLogin(saved); else if (!S.booth) renderBoothLogin();
   }).catch(function (e) { showErr('loginErr', e); });
 })();
