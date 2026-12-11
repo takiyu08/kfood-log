@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<title>로고 파일 제출 · FinDig Marketing</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<style>
+:root{--g:#2f7a3e;--g2:#3f9a4f;--gl:#e8f3ea;--ink:#1d2a20;--mut:#6b776e;--line:#dfe6e0;--red:#c0392b;--amber:#9a6412}
+*{box-sizing:border-box}
+body{margin:0;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:linear-gradient(160deg,#eef7ef 0%,#fbfdfb 45%,#f2f8f2 100%);min-height:100vh;font-size:15px;line-height:1.5}
+header{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;max-width:760px;margin:0 auto;padding:16px 20px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px 80px}
+.pill{display:inline-block;background:var(--gl);color:var(--g);border:1px solid #cfe5d3;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+h1{font-size:28px;margin:12px 0 4px;letter-spacing:-.6px}
+.mut{color:var(--mut)} .small{font-size:13px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 2px 12px rgba(30,70,40,.05);margin-top:18px}
+.notice{background:#fff8ec;border:1px solid #f1dfbf;border-radius:12px;padding:12px 14px;font-size:13.5px;color:#5b4a2c}
+.notice b{color:var(--amber)} .notice ul{margin:6px 0 0;padding-left:18px}
+.prog{display:flex;align-items:center;gap:12px;margin-top:6px}
+.prog .track{flex:1;height:10px;background:#edf1ed;border-radius:99px;overflow:hidden}
+.prog .fill{height:100%;background:linear-gradient(90deg,var(--g),var(--g2));width:0;transition:width .3s}
+.slot{border:1.5px dashed #cfd8d1;border-radius:16px;padding:16px;display:flex;gap:14px;align-items:center;margin-top:12px;transition:.15s;background:#fff}
+.slot.drag{border-color:var(--g2);background:#f3faf4}
+.slot.done{border-style:solid;border-color:#bfe0c6;background:#f7fbf7}
+.slot .ic{width:44px;height:44px;border-radius:12px;background:#f1f4f1;display:grid;place-items:center;font-size:20px;flex:0 0 auto;color:var(--mut)}
+.slot.done .ic{background:var(--g);color:#fff}
+.slot .n{flex:1;min-width:0}
+.slot .n b{display:block;font-size:16px}
+.slot .n span{font-size:13px;color:var(--mut);word-break:break-all}
+.bar{height:6px;background:#edf1ed;border-radius:99px;overflow:hidden;margin-top:8px;display:none}
+.bar i{display:block;height:100%;width:0;background:var(--g2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:11px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;flex:0 0 auto}
+.btn.pri{background:linear-gradient(90deg,var(--g),var(--g2));color:#fff;border:0}
+.btn:disabled{opacity:.55;cursor:default}
+.err{color:var(--red);font-size:13px;margin-top:4px}
+.center{text-align:center;padding:60px 20px}
+@media(max-width:560px){.slot{flex-wrap:wrap}.slot .btn{width:100%}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<header><img src="findig-logo.png" alt="FinDig" style="height:34px;border-radius:4px"><span>FinDig Marketing</span></header>
+<div class="wrap" id="root"><div class="center mut">불러오는 중...</div></div>
+<script>
+var API_URL = 'https://script.google.com/macros/s/AKfycbzsfRcFZZ6mr62IGqs9wmxtszojo1tzmcP9YVejTOgDn67nSY8clVApAnySZUAJE4Mp/exec';
+var CODE = new URLSearchParams(location.search).get('c') || '';
+var INFO = null, BUSY = {};
+function $(id) { return document.getElementById(id); }
+function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function call(fn) {
+  var args = Array.prototype.slice.call(arguments, 1);
+  return fetch(API_URL, { method: 'POST', credentials: 'omit', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args }) })
+    .then(function (r) { return r.json(); })
+    .then(function (j) { if (!j.ok) throw new Error(j.error); return j.result; });
+}
+function fail(msg) {
+  $('root').innerHTML = '<div class="card center"><div style="font-size:34px">⚠️</div><h1 style="font-size:22px">' + esc(msg) + '</h1><p class="mut">문의: findigusa@gmail.com</p></div>';
+}
+function render() {
+  var done = INFO.slots.filter(function (s) { return s.done; }).length, n = INFO.slots.length;
+  var html = '<span class="pill">' + esc(INFO.no) + '</span><h1>' + esc(INFO.company) + '</h1>' +
+    '<div class="mut">' + esc(INFO.event) + ' · 부스 그래픽 파일 제출</div>' +
+    '<div class="card"><div style="display:flex;justify-content:space-between;font-weight:800"><span>제출 현황</span><span>' + done + ' / ' + n + '</span></div>' +
+    '<div class="prog"><div class="track"><div class="fill" style="width:' + (done / n * 100) + '%"></div></div></div>' +
+    (INFO.deadline ? '<div class="small mut" style="margin-top:8px">제출 마감: <b style="color:var(--ink)">' + esc(INFO.deadline) + '</b></div>' : '') +
+    (done === n ? '<div class="small" style="margin-top:8px;color:var(--g);font-weight:700">모든 파일이 제출되었습니다. 감사합니다.</div>' : '') + '</div>' +
+    '<div class="card"><div class="notice"><ul style="margin:0"><li>가능 형식: <b>ai, psd, eps, pdf</b> (jpg, png 불가)</li><li>실제 인쇄 크기에 맞는 고화질 파일, 한 파일 <b>150MB</b>까지</li><li>다시 올리면 이전 파일이 새 파일로 바뀝니다.</li></ul></div>' +
+    INFO.slots.map(function (s) {
+      return '<div class="slot' + (s.done ? ' done' : '') + '" id="slot_' + s.k + '" data-k="' + s.k + '">' +
+        '<div class="ic">' + (s.done ? '✓' : '⬆') + '</div>' +
+        '<div class="n"><b>' + esc(s.n) + '</b><span id="txt_' + s.k + '">' + (s.done ? esc(s.info) : '파일을 끌어다 놓거나 선택해 주세요') + '</span>' +
+        '<div class="bar" id="bar_' + s.k + '"><i></i></div><div class="err" id="err_' + s.k + '"></div></div>' +
+        '<button class="btn' + (s.done ? '' : ' pri') + '" onclick="$(\'f_' + s.k + '\').click()">' + (s.done ? '다시 올리기' : '파일 선택') + '</button>' +
+        '<input type="file" id="f_' + s.k + '" accept=".ai,.psd,.eps,.pdf" style="display:none" onchange="pick(\'' + s.k + '\', this.files[0]); this.value=\'\'">' +
+        '</div>';
+    }).join('') + '</div>' +
+    '<p class="small mut" style="text-align:center;margin-top:18px">이 페이지는 업체 전용 링크입니다. 외부에 공유하지 마세요.<br>문의: ' + esc(INFO.contact) + '</p>';
+  $('root').innerHTML = html;
+  INFO.slots.forEach(function (s) {
+    var el = $('slot_' + s.k);
+    ['dragenter', 'dragover'].forEach(function (ev) { el.addEventListener(ev, function (e) { e.preventDefault(); el.classList.add('drag'); }); });
+    ['dragleave', 'drop'].forEach(function (ev) { el.addEventListener(ev, function (e) { e.preventDefault(); el.classList.remove('drag'); }); });
+    el.addEventListener('drop', function (e) { if (e.dataTransfer.files[0]) pick(s.k, e.dataTransfer.files[0]); });
+  });
+}
+function setErr(k, m) { $('err_' + k).textContent = m || ''; }
+function pick(k, file) {
+  if (!file || BUSY[k]) return;
+  setErr(k, '');
+  var ext = file.name.split('.').pop().toLowerCase();
+  if (INFO.ext.indexOf(ext) < 0) return setErr(k, 'ai, psd, eps, pdf 파일만 올릴 수 있습니다.');
+  if (file.size > 150 * 1024 * 1024) return setErr(k, '150MB 이하 파일만 올릴 수 있습니다. 더 큰 파일은 ' + INFO.contact + '로 문의해 주세요.');
+  BUSY[k] = true;
+  var bar = $('bar_' + k), txt = $('txt_' + k);
+  bar.style.display = 'block'; bar.firstChild.style.width = '2%';
+  txt.textContent = file.name + ' · 준비 중...';
+  call('logoUploadLink', CODE, k, file.name, file.size).then(function (r) {
+    return new Promise(function (res, rej) {
+      var x = new XMLHttpRequest();
+      x.open('POST', r.url);
+      x.setRequestHeader('Content-Type', 'application/octet-stream');
+      x.upload.onprogress = function (e) { if (e.lengthComputable) { var p = Math.max(2, Math.round(e.loaded / e.total * 100)); bar.firstChild.style.width = p + '%'; txt.textContent = file.name + ' · ' + p + '%'; } };
+      x.onload = function () { x.status >= 200 && x.status < 300 ? res() : rej(new Error('업로드에 실패했습니다 (' + x.status + '). 다시 시도해 주세요.')); };
+      x.onerror = function () { rej(new Error('네트워크 오류로 업로드하지 못했습니다. 다시 시도해 주세요.')); };
+      x.send(file);
+    });
+  }).then(function () {
+    txt.textContent = file.name + ' · 확인 중...';
+    return call('logoUploadDone', CODE, k, file.name);
+  }).then(function (info) {
+    BUSY[k] = false; INFO = info; render();
+  }).catch(function (e) {
+    BUSY[k] = false; render(); setErr(k, e.message);
+  });
+}
+window.addEventListener('beforeunload', function (e) { if (Object.keys(BUSY).some(function (k) { return BUSY[k]; })) { e.preventDefault(); e.returnValue = ''; } });
+if (!CODE) fail('제출 링크가 올바르지 않습니다. 메일의 링크를 다시 눌러 주세요.');
+else call('logoInfo', CODE).then(function (info) { INFO = info; render(); }).catch(function (e) { fail(e.message); });
+</script>
+</body>
+</html>
